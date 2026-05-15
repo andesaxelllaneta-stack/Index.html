@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambayan SMP - Official Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15); }
+    .rank-card:hover { transform: scale(1.05); transition: all 0.3s ease; }
+    .glow { box-shadow: 0 0 30px rgba(234, 179, 8, 0.7); }
+    .hero-bg {
+      background: linear-gradient(135deg, #18181b, #27272a);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- MAIN PAGE -->
+  <div id="main-page" class="max-w-md mx-auto bg-zinc-900 min-h-screen pb-20">
+    
+    <!-- Header -->
+    <div class="bg-black p-4 flex items-center gap-3 border-b border-zinc-800 sticky top-0 z-50">
+      <button class="text-2xl hover:text-white transition">✕</button>
+      <div class="flex-1 text-center font-semibold text-lg">tambayansmp.page.gd</div>
+    </div>
+
+    <div class="hero-bg p-6">
+      <h1 class="text-5xl font-black text-green-400 text-center tracking-tight">TAMBAYAN SMP</h1>
+      <p class="text-center text-zinc-400 mt-2 text-lg">Official Store • Level up your experience</p>
+
+      <div class="mt-12 space-y-6">
+        <div onclick="showPage('ranks')" class="card-hover bg-zinc-800 rounded-3xl p-6 text-center cursor-pointer border border-zinc-700">
+          <div class="text-6xl mb-4">👑</div>
+          <h2 class="text-2xl font-bold">Buy Ranks</h2>
+          <p class="text-zinc-400 mt-1">Unlock powerful perks & commands</p>
+        </div>
+
+        <div class="card-hover bg-zinc-800 rounded-3xl p-6 text-center cursor-pointer border border-zinc-700">
+          <div class="text-6xl mb-4">✨</div>
+          <h2 class="text-2xl font-bold">Cosmetics</h2>
+          <p class="text-zinc-400 mt-1">Unique armor, trails & effects</p>
+        </div>
+
+        <div onclick="showPage('money')" class="card-hover bg-zinc-800 rounded-3xl p-6 text-center cursor-pointer border-2 border-green-500">
+          <div class="text-6xl mb-4">💰</div>
+          <h2 class="text-2xl font-bold">Buy Money</h2>
+          <p class="text-zinc-400 mt-1">Instant in-game balance boost</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center text-zinc-500 text-xs py-8 border-t border-zinc-800">
+      <p>© 2026 Tambayan SMP. All Rights Reserved.</p>
+      <p class="mt-1">Official Store • Not affiliated with Mojang</p>
+    </div>
+  </div>
+
+  <!-- RANKS PAGE -->
+  <div id="ranks-page" class="hidden fixed inset-0 bg-zinc-950 overflow-auto z-50">
+    <div class="p-4 max-w-md mx-auto">
+      <button onclick="hidePage('ranks')" class="flex items-center gap-2 mb-6 text-zinc-400 hover:text-white">
+        ← Back to Store
+      </button>
+      
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-black text-yellow-400">MVP+ RANK</h1>
+        <p class="text-red-400 font-bold text-xl mt-1">BIG DISCOUNT! LIMITED TIME ONLY</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Your original ranks cards (unchanged) -->
+        <div class="rank-card bg-gradient-to-br from-green-900 to-zinc-900 rounded-3xl p-5 border border-green-600">
+          <div class="text-center">
+            <div class="text-5xl mb-2">🟢</div>
+            <h3 class="font-bold text-2xl text-green-400">VIP</h3>
+            <p class="text-xl">₱100/month</p>
+          </div>
+          <ul class="text-sm mt-4 space-y-1">
+            <li>🌙 Night Vision</li>
+            <li>🏠 2 Homes</li>
+            <li>🎩 Hat</li>
+          </ul>
+        </div>
+
+        <div class="rank-card bg-gradient-to-br from-blue-900 to-zinc-900 rounded-3xl p-5 border border-blue-600">
+          <div class="text-center">
+            <div class="text-5xl mb-2">🔷</div>
+            <h3 class="font-bold text-2xl text-blue-400">VIP+</h3>
+            <p class="text-xl">₱150/month</p>
+          </div>
+          <ul class="text-sm mt-4 space-y-1">
+            <li>✨ Glow</li>
+            <li>⏳ AFK</li>
+            <li>📍 Top</li>
+            <li>🏠 3 Homes</li>
+          </ul>
+        </div>
+
+        <div class="rank-card bg-gradient-to-br from-purple-900 to-zinc-900 rounded-3xl p-5 border border-purple-600">
+          <div class="text-center">
+            <div class="text-5xl mb-2">⭐</div>
+            <h3 class="font-bold text-2xl text-purple-400">MVP</h3>
+            <p class="text-xl">₱200/month</p>
+          </div>
+          <ul class="text-sm mt-4 space-y-1">
+            <li>🕊️ Fly</li>
+            <li>🔀 Random TP</li>
+            <li>❤️ Heal / Feed</li>
+            <li>🏠 4 Homes</li>
+          </ul>
+        </div>
+
+        <div class="rank-card bg-gradient-to-br from-yellow-900 via-orange-900 to-red-900 rounded-3xl p-5 border-2 border-yellow-400 glow relative">
+          <div class="absolute -top-3 right-3 bg-red-600 text-[10px] px-3 py-1 rounded-full font-bold">BEST VALUE</div>
+          <div class="text-center">
+            <div class="text-5xl mb-2">👑</div>
+            <h3 class="font-bold text-3xl text-yellow-300">MVP+</h3>
+            <p class="line-through text-zinc-500">₱250/month</p>
+            <p class="text-3xl font-bold text-green-400">₱99/month</p>
+          </div>
+          <ul class="text-sm mt-4 space-y-1">
+            <li>🔧 Repair</li>
+            <li>🏠 5 Homes</li>
+            <li class="text-yellow-300 font-medium">All previous perks</li>
+          </ul>
+        </div>
+      </div>
+
+      <button onclick="buyItem()" class="w-full mt-10 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-6 rounded-3xl text-xl shadow-lg">
+        BUY RANK NOW
+      </button>
+    </div>
+  </div>
+
+  <!-- MONEY PAGE -->
+  <div id="money-page" class="hidden fixed inset-0 bg-zinc-950 overflow-auto z-50">
+    <div class="p-6 max-w-md mx-auto">
+      <button onclick="hidePage('money')" class="flex items-center gap-2 mb-6 text-zinc-400 hover:text-white">
+        ← Back to Store
+      </button>
+      
+      <div class="text-center py-8">
+        <div class="text-8xl mb-6">💰</div>
+        <h1 class="text-4xl font-bold mb-2">BUY MONEY</h1>
+        <p class="text-zinc-400 text-lg">Fast & Secure GCash to In-Game Money</p>
+      </div>
+
+      <div class="mt-8 bg-zinc-800 rounded-3xl p-8 text-center">
+        <div class="mb-10">
+          <span class="text-5xl font-bold">₱1</span>
+          <span class="text-green-400 text-5xl mx-4">=</span>
+          <span class="text-5xl font-bold text-green-400">100 MONEY</span>
+        </div>
+        <button onclick="buyItem()" class="w-full bg-green-500 hover:bg-green-600 py-6 rounded-3xl text-xl font-semibold transition">
+          Buy Money Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/95 z-[100] flex items-center justify-center px-4">
+    <div class="bg-zinc-900 rounded-3xl p-8 w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center mb-6">Complete Your Purchase</h2>
+      
+      <div class="bg-zinc-800 rounded-2xl p-6 mb-8">
+        <p class="text-zinc-400 mb-2 text-sm">Send payment to:</p>
+        <p class="text-3xl font-mono font-bold text-green-400">0946 269 8105</p>
+      </div>
+
+      <p class="text-center text-zinc-300 mb-8">After payment, send your receipt and the item you want in our Discord ticket.</p>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <button onclick="hideModal()" class="py-4 bg-zinc-700 hover:bg-zinc-600 rounded-2xl font-medium transition">Close</button>
+        <button onclick="goToTicket()" class="py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-2xl transition">Go to Discord</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(page) {
+      document.getElementById('main-page').classList.add('hidden');
+      document.getElementById(page + '-page').classList.remove('hidden');
+    }
+
+    function hidePage(page) {
+      document.getElementById(page + '-page').classList.add('hidden');
+      document.getElementById('main-page').classList.remove('hidden');
+    }
+
+    function buyItem() {
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function hideModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    function goToTicket() {
+      hideModal();
+      window.open("https://discord.gg/yzHY6wKSe", "_blank");
+    }
+  </script>
+</body>
+</html>
